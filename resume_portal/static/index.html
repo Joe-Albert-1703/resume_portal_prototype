@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Resume Portal</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><strong>Resume Portal</strong><span class="muted"> · Placement Cell</span></div>
+    <span class="tag">Prototype</span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">CAMPUS PLACEMENTS</p>
+      <h1>Student Resume Portal</h1>
+      <p>Submit your details, preview your resume, and let the placement team generate a consistent set of PDFs.</p>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="student">Student Portal</button>
+      <button class="tab" data-tab="team">Placement Team</button>
+    </nav>
+
+    <section id="studentPanel" class="panel">
+      <form id="resumeForm">
+        <div class="section-heading"><div><h2>Personal details</h2><p>Fields marked * are required.</p></div></div>
+        <div class="form-grid">
+          <label>Full name *<input name="name" required maxlength="100" placeholder="Your full name"></label>
+          <label>Email *<input name="email" type="email" required placeholder="you@example.com"></label>
+          <label>Mobile number<input name="phone" maxlength="30" placeholder="+91 ..."></label>
+          <label>Date of birth<input name="dob" placeholder="DD Mon YYYY"></label>
+          <label>Passport number<input name="passport" maxlength="40"></label>
+          <label>College name<input name="college" value="College name and logo"></label>
+          <label class="full">Permanent address<textarea name="address" rows="2" maxlength="250"></textarea></label>
+          <label class="full">Photo (optional)<input id="photo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        </div>
+
+        <div class="section-heading"><div><h2>Education</h2><p>Add up to 5 entries, newest first.</p></div><button type="button" class="secondary" id="addEducation">+ Add education</button></div>
+        <div id="educationList"></div>
+
+        <div class="section-heading"><div><h2>Professional experience</h2><p>Leave empty if you are a fresher. Up to 3 entries.</p></div><button type="button" class="secondary" id="addExperience">+ Add experience</button></div>
+        <div id="experienceList"></div>
+
+        <div class="section-heading"><div><h2>Other projects</h2><p>Up to 4 projects. Keep descriptions concise.</p></div><button type="button" class="secondary" id="addProject">+ Add project</button></div>
+        <div id="projectList"></div>
+
+        <div class="section-heading"><div><h2>Extracurriculars</h2><p>Optional. Up to 4 entries.</p></div><button type="button" class="secondary" id="addActivity">+ Add activity</button></div>
+        <div id="activityList"></div>
+
+        <div class="actions">
+          <button type="button" class="secondary" id="previewBtn">Preview PDF</button>
+          <button type="submit" class="primary">Submit resume details</button>
+        </div>
+        <p id="studentMessage" class="message" role="status"></p>
+      </form>
+      <div class="preview-wrap">
+        <div class="preview-title"><h2>Resume preview</h2><span class="muted">A4 · PDF</span></div>
+        <iframe id="previewFrame" title="Resume PDF preview"></iframe>
+        <p class="hint">Generate a preview to check your details before submitting.</p>
+      </div>
+    </section>
+
+    <section id="teamPanel" class="panel hidden">
+      <div class="team-card">
+        <div>
+          <p class="eyebrow">PLACEMENT TEAM</p>
+          <h2>Resume generation</h2>
+          <p>All submitted student details are stored in the Excel workbook in the <code>data</code> folder.</p>
+        </div>
+        <div class="stat"><strong id="studentCount">0</strong><span>Submissions</span></div>
+      </div>
+      <div class="team-actions">
+        <button class="primary" id="generateZip">Generate &amp; download all PDF resumes (.zip)</button>
+        <button class="secondary" id="refreshCount">Refresh count</button>
+      </div>
+      <p id="teamMessage" class="message" role="status"></p>
+      <div class="note"><strong>Prototype note:</strong> This screen is not password protected. Add authentication before using it with real student information.</div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
